@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: tenacious-thompson-cc8f6dc9b5-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-963f1d-coll-41156ab6bae147e482524dbbce8a7764/ # e.g. /infallible-naveen-... tenacious-thompson-cc8f6dc9b5/
+  scaleTargetRef:
+    name: tenacious-thompson-cc8f6dc9b5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: tenacious-thompson-cc8f6dc9b5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
